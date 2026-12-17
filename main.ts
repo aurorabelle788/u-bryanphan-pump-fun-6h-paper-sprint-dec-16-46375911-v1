@@ -45,6 +45,7 @@ const B_MAX_HOLD = 600;
 
 const TRAIL_ARM = 0.2;
 const TRAIL = 0.15;
+const ADD_MIN_GAIN = 0.14; // only pyramid a position already up this much
 const MIN_STAKE_LAMPORTS = 10_500_000; // above the 0.01 SOL round-trip floor
 const MAX_POSITIONS = 5;
 
@@ -269,7 +270,7 @@ function onBatch(batch: any): any[] {
     const pm = meta.get(mint);
     if (!m || !pm || m.complete || pm.sleeve !== "A") continue;
     if (pm.adds >= 3 || nowT - pm.lastAdd < 20) continue;
-    if (sellRatio(m, pos.tokens, pos.cost) < 1.14) continue;
+    if (sellRatio(m, pos.tokens, pos.cost) < 1 + ADD_MIN_GAIN) continue;
     const w = windowStats(m, 60);
     if (w.buyers < 6 || w.buyV - w.sellV < 0.5) continue;
     const cap = Math.floor((m.rq + m.offQ) * 0.01 * LAMPORTS);
