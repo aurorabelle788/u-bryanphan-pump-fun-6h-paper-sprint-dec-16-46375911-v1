@@ -45,7 +45,7 @@ const B_MAX_HOLD = 600;
 
 const TRAIL_ARM = 0.2;
 const TRAIL = 0.15;
-const ADD_MIN_GAIN = 0.14; // only pyramid a position already up this much
+const ADD_MIN_GAIN = 0.16; // only pyramid a position already up this much
 const MIN_STAKE_LAMPORTS = 10_500_000; // above the 0.01 SOL round-trip floor
 const MAX_POSITIONS = 5;
 
